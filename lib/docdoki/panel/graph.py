@@ -14,6 +14,7 @@ from docdoki_lib import (
     PROGRESS_VALUES,
     STATUS_VALUES,
     allowed_path,
+    analyze_document_references,
     analyze_spec_graph,
     catalog_entry,
     document,
@@ -193,7 +194,7 @@ def build_graph(dd: Path, overrides: dict[str, str] | None = None, extra=()) -> 
         progress = fm.get("progress")
         status = fm.get("status")
         area = fm.get("area")
-        covers = fm.get("covers") or []
+        covers = [] if fm.get("covers") is None else fm.get("covers")
         for field, valid in (
             ("purpose", isinstance(purpose, str)),
             ("progress", progress in PROGRESS_VALUES),
@@ -218,6 +219,13 @@ def build_graph(dd: Path, overrides: dict[str, str] | None = None, extra=()) -> 
         })
 
     diagnostics.extend(analyze_spec_graph(nodes))
+    known_stems = {item["stem"] for item in catalog}
+    spec_stems = {
+        doc["stem"]
+        for doc in all_loaded.values()
+        if doc["kind"] == "spec" and not doc["archived"] and not doc["error"]
+    }
+    diagnostics.extend(analyze_document_references(all_loaded, known_stems, spec_stems))
 
     # Open Decisions / Needs Attention steering queue
     overview_path = _extract_overview_path(dd)

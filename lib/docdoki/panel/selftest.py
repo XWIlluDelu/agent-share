@@ -244,6 +244,53 @@ class PanelTest(unittest.TestCase):
             storage.create_document(self.root, "spec", "new-gotcha", "Duplicate Stem")
         with self.assertRaisesRegex(ValueError, "kebab-case"):
             storage.create_document(self.root, "spec", "../escape", "Bad")
+        with self.assertRaisesRegex(ValueError, "broken specs reference"):
+            storage.create_document(self.root, "work", "bad-work", "Bad Work", specs=["missing-spec"])
+        with self.assertRaisesRegex(ValueError, "broken relates reference"):
+            storage.create_document(self.root, "note", "bad-note", "Bad Note", specs=["missing-doc"])
+
+    def test_save_rejects_broken_references_consistent_with_validator(self):
+        old_a = self.source(A)
+        old_work = self.source("docdoki/work/atomic-export.md")
+        old_note = self.source("docdoki/notes/evidence.md")
+
+        # Broken wiki-link in spec rejected
+        res = storage.apply_edits(self.root, [self.edit(A, new=old_a + "\nSee [[missing-doc]].\n")])
+        self.assertFalse(res["ok"])
+        self.assertIn("broken wiki-link [[missing-doc]]", res["error"])
+        self.assertEqual(self.source(A), old_a)
+
+        # Wiki-link inside fenced code block is allowed (matches validate.py)
+        ok_code = storage.apply_edits(self.root, [self.edit(A, new=old_a + "\n```\n[[not-a-link]]\n```\n")])
+        self.assertTrue(ok_code["ok"], ok_code.get("error"))
+
+        # Broken specs reference in work rejected (missing stem and non-spec stem)
+        res_missing_spec = storage.apply_edits(
+            self.root,
+            [self.edit("docdoki/work/atomic-export.md", new=old_work.replace("specs: [a]", "specs: [no-such-spec]"))],
+        )
+        self.assertFalse(res_missing_spec["ok"])
+        self.assertIn("broken specs reference", res_missing_spec["error"])
+
+        res_note_as_spec = storage.apply_edits(
+            self.root,
+            [self.edit("docdoki/work/atomic-export.md", new=old_work.replace("specs: [a]", "specs: [evidence]"))],
+        )
+        self.assertFalse(res_note_as_spec["ok"])
+        self.assertIn("broken specs reference", res_note_as_spec["error"])
+
+        # Broken relates reference in note rejected
+        res_note = storage.apply_edits(
+            self.root,
+            [self.edit("docdoki/notes/evidence.md", new=old_note.replace("relates: [a]", "relates: [missing-target]"))],
+        )
+        self.assertFalse(res_note["ok"])
+        self.assertIn("broken relates reference", res_note["error"])
+
+        # Pre-existing broken reference elsewhere does not block unrelated saves
+        write(self.root, "docdoki/notes/preexisting.md", "# Preexisting\n\nSee [[legacy-missing]].\n")
+        res_unrelated = storage.apply_edits(self.root, [self.edit(B)])
+        self.assertTrue(res_unrelated["ok"], res_unrelated.get("error"))
 
     def test_save_optimistic_conflict_rollback_and_privacy(self):
         old_a, old_b = self.source(A), self.source(B)

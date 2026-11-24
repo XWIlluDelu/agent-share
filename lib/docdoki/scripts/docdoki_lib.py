@@ -753,6 +753,55 @@ def analyze_spec_graph(nodes: list[dict]) -> list[dict]:
     return diagnostics
 
 
+def analyze_document_references(
+    docs: list[dict] | dict[str, dict],
+    known_stems: set[str],
+    spec_stems: set[str],
+) -> list[dict]:
+    """Validate wiki-links and `specs`/`relates` frontmatter references on active documents."""
+    items = docs.values() if isinstance(docs, dict) else docs
+    diagnostics: list[dict] = []
+    for doc in items:
+        if doc["error"] or doc["archived"]:
+            continue
+        rel = doc["path"]
+        _, body = split_frontmatter_raw(doc["source"])
+        for target in extract_wiki_stems(body):
+            stem = target.removesuffix(".md").rsplit("/", 1)[-1]
+            if stem not in known_stems:
+                diagnostics.append({
+                    "code": "broken-wikilink",
+                    "path": rel,
+                    "message": f"broken wiki-link [[{target}]]",
+                })
+        fm = doc["fm"]
+        for field in ("specs", "relates"):
+            refs = fm.get(field)
+            if refs is None:
+                continue
+            if not isinstance(refs, list) or any(not isinstance(v, str) or not v for v in refs):
+                diagnostics.append({
+                    "code": f"invalid-{field}",
+                    "path": rel,
+                    "message": f"invalid {field}: must be a list of stems",
+                })
+                continue
+            for stem in refs:
+                if field == "specs" and stem not in spec_stems:
+                    diagnostics.append({
+                        "code": "broken-specs",
+                        "path": rel,
+                        "message": f"broken specs reference {stem!r}",
+                    })
+                elif field == "relates" and stem not in known_stems:
+                    diagnostics.append({
+                        "code": "broken-relates",
+                        "path": rel,
+                        "message": f"broken relates reference {stem!r}",
+                    })
+    return diagnostics
+
+
 def extract_unit_links(dd: Path) -> list[dict]:
     """Discover parent and child DocDoki units linked from northstar.md."""
     ns = dd / "northstar.md"
@@ -922,14 +971,6 @@ def validate_library(unit: Path, *, privacy_only: bool = False) -> tuple[list[st
             continue
 
         fm = doc["fm"]
-        _, body = split_frontmatter_raw(doc["source"])
-
-        # Wiki-links check for active documents only (archives are historical snapshots)
-        if not doc["archived"]:
-            for target in extract_wiki_stems(body):
-                stem = target.removesuffix(".md").rsplit("/", 1)[-1]
-                if stem not in known_stems:
-                    errors.append(f"broken wiki-link [[{target}]] in {rel}")
 
         if doc["kind"] == "spec" and not doc["archived"]:
             spec_stems.add(doc["stem"])
@@ -937,7 +978,7 @@ def validate_library(unit: Path, *, privacy_only: bool = False) -> tuple[list[st
             progress = fm.get("progress")
             status = fm.get("status")
             area = fm.get("area")
-            covers = fm.get("covers") or []
+            covers = [] if fm.get("covers") is None else fm.get("covers")
             if not isinstance(purpose, str):
                 errors.append(f"invalid purpose in {rel}: must be text")
             if progress not in PROGRESS_VALUES:
@@ -965,23 +1006,8 @@ def validate_library(unit: Path, *, privacy_only: bool = False) -> tuple[list[st
     for diag in analyze_spec_graph(spec_nodes):
         errors.append(f"{diag['path']}: {diag['message']}")
 
-    for doc in docs_by_path.values():
-        if doc["error"] or doc["archived"]:
-            continue
-        fm = doc["fm"]
-        rel = doc["path"]
-        for field in ("specs", "relates"):
-            refs = fm.get(field)
-            if refs is None:
-                continue
-            if not isinstance(refs, list) or any(not isinstance(v, str) or not v for v in refs):
-                errors.append(f"invalid {field} in {rel}: must be a list of stems")
-                continue
-            for stem in refs:
-                if field == "specs" and stem not in spec_stems:
-                    errors.append(f"broken specs reference {stem!r} in {rel}")
-                elif field == "relates" and stem not in known_stems:
-                    errors.append(f"broken relates reference {stem!r} in {rel}")
+    for diag in analyze_document_references(docs_by_path, known_stems, spec_stems):
+        errors.append(f"{diag['message']} in {diag['path']}")
 
     return errors, warnings
 

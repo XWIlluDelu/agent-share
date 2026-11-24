@@ -15,6 +15,8 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from docdoki_lib import (
     allowed_path,
+    analyze_document_references,
+    catalog_entry,
     document,
     library_paths,
     read_source,
@@ -184,9 +186,15 @@ def create_document(
         path = allowed_path(root, rel, must_exist=False)
         if path.exists():
             raise ValueError(f"document already exists: {rel}")
-        existing_stems = {p.stem for p in library_paths(root / "docdoki")}
+        existing_paths = library_paths(root / "docdoki")
+        existing_stems = {p.stem for p in existing_paths}
         if slug in existing_stems:
             raise ValueError(f"document stem already exists in this unit: {slug}")
+        existing_spec_stems = {
+            p.stem
+            for p in existing_paths
+            if catalog_entry(p, root)["kind"] == "spec" and not catalog_entry(p, root)["archived"]
+        }
 
         if kind == "spec":
             fm_lines = [f"purpose: {json.dumps(purpose_clean or 'Describe core obligations.', ensure_ascii=False)}"]
@@ -217,6 +225,15 @@ def create_document(
         err = visibility_error(root, path, source)
         if err:
             raise ValueError(err)
+
+        proposed_doc = document(path, root, source)
+        ref_diags = analyze_document_references(
+            [proposed_doc],
+            existing_stems | {slug},
+            existing_spec_stems | ({slug} if kind == "spec" else set()),
+        )
+        if ref_diags:
+            raise ValueError("; ".join(d["path"] + ": " + d["message"] for d in ref_diags))
 
         atomic_write(path, source)
         doc = document(path, root)
