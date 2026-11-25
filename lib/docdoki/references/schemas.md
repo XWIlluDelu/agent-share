@@ -19,8 +19,6 @@ Paths below belong to a **project unit** (`<unit>/docdoki/`), not the installed 
     notes/<topic>.md
 ```
 
-*(Legacy libraries using `spec_abstract.md` and `stages/` remain readable by `validate.py` and the Panel; use `overview.md` and `work/` for new libraries.)*
-
 | Document | Authoritative for | Do not duplicate here |
 | :--- | :--- | :--- |
 | `northstar.md` | Mission, success criteria, hard constraints, parent/child units. | Detailed module design or live task status. |

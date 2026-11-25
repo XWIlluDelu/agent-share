@@ -5,8 +5,8 @@
 The optional Panel is a local **project steering board** and lightweight source editor for a DocDoki library. The file library remains fully usable without it.
 
 - **Dashboard** is the default view: a Project Pulse strip (Northstar mission, Open Decisions / Proposals / Blockers queue, and progress stats) above the spec board (**Areas** grouping by default when dependencies are sparse, or **Dependency DAG** toggle).
-- **Active work** displays rich work cards (objective, linked specs, current state, status, and task progress) from `work/` (and legacy `stages/`).
-- **Northstar** and **Overview** (`overview.md`, or legacy `spec_abstract.md`) remain directly accessible from the sidebar, along with grouped `Specs`, `Active work`, `Notes`, collapsed `Archive`, and linked parent/child **Units** from `northstar.md`.
+- **Active work** displays rich work cards (objective, linked specs, current state, status, and task progress) from `work/`.
+- **Northstar** and **Overview** (`overview.md`) remain directly accessible from the sidebar, along with grouped `Specs`, `Active work`, `Notes`, collapsed `Archive`, and linked parent/child **Units** from `northstar.md`.
 - **+ New** creates a new `spec`, `work`, or `note` (public or private) from canonical schema templates with stem-uniqueness and path validation.
 
 The panel renders recorded information, never inferring completion from code. Saving edits documents on disk; **Copy to Agent** generates compact, deduplicated unified diffs plus an optional human steering note for the agent to follow.

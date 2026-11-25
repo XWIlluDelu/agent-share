@@ -30,7 +30,8 @@ from docdoki_lib import (
     split_frontmatter_raw,
 )
 
-DECISION_HEADINGS = ("open decisions", "human decisions", "review questions")
+DECISION_HEADINGS = ("open decisions",)
+OVERVIEW_PATH = "docdoki/overview.md"
 
 
 def _extract_doc_links(doc: dict, by_stem: dict[str, str], catalog_paths: set[str]) -> set[str]:
@@ -72,14 +73,6 @@ def _extract_doc_links(doc: dict, by_stem: dict[str, str], catalog_paths: set[st
 
     targets.discard(doc["path"])
     return targets
-
-
-def _extract_overview_path(dd: Path) -> str:
-    if (dd / "overview.md").is_file():
-        return "docdoki/overview.md"
-    if (dd / "spec_abstract.md").is_file():
-        return "docdoki/spec_abstract.md"
-    return "docdoki/overview.md"
 
 
 def build_graph(dd: Path, overrides: dict[str, str] | None = None, extra=()) -> dict:
@@ -145,21 +138,11 @@ def build_graph(dd: Path, overrides: dict[str, str] | None = None, extra=()) -> 
         _, body = split_frontmatter_raw(doc["source"])
         linked_specs = fm.get("specs") if isinstance(fm.get("specs"), list) else []
         linked_specs = [s for s in linked_specs if isinstance(s, str)]
-        if not linked_specs:
-            # Backward-compatible inference for legacy stages linking specs via [[stem]].
-            spec_stems = {d["stem"] for d in docs.values() if d["kind"] == "spec" and not d["archived"]}
-            linked_specs = sorted({
-                raw.removesuffix(".md").rsplit("/", 1)[-1]
-                for raw in extract_wiki_stems(body)
-                if raw.removesuffix(".md").rsplit("/", 1)[-1] in spec_stems
-            })
         objective = extract_section(body, ("objective",))
         state_sec = extract_section(body, ("current state",))
         state_bullets = extract_bullets(state_sec)[:4]
         tasks = extract_tasks(body)
         status = fm.get("status") if isinstance(fm.get("status"), str) else "active"
-        if status.strip().lower() in ("done", "completed", "archived", "cancelled"):
-            continue
         scope = fm.get("scope") if isinstance(fm.get("scope"), list) else []
         summary = {
             "path": doc["path"],
@@ -228,14 +211,13 @@ def build_graph(dd: Path, overrides: dict[str, str] | None = None, extra=()) -> 
     diagnostics.extend(analyze_document_references(all_loaded, known_stems, spec_stems))
 
     # Open Decisions / Needs Attention steering queue
-    overview_path = _extract_overview_path(dd)
     decisions: list[dict] = []
-    overview_doc = docs.get(overview_path)
+    overview_doc = docs.get(OVERVIEW_PATH)
     if overview_doc:
         _, ov_body = split_frontmatter_raw(overview_doc["source"])
         sec = extract_section(ov_body, DECISION_HEADINGS)
         for text in extract_bullets(sec):
-            decisions.append({"kind": "decision", "path": overview_path, "title": text})
+            decisions.append({"kind": "decision", "path": OVERVIEW_PATH, "title": text})
     for node in nodes:
         if node["status"] == "proposed":
             decisions.append({
@@ -282,7 +264,7 @@ def build_graph(dd: Path, overrides: dict[str, str] | None = None, extra=()) -> 
         "meta": {
             "title": root.name,
             "root": str(root),
-            "overviewPath": overview_path,
+            "overviewPath": OVERVIEW_PATH,
             "northstarPath": "docdoki/northstar.md",
             "mission": mission,
             "units": extract_unit_links(dd),

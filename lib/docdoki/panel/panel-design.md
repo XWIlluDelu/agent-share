@@ -19,5 +19,5 @@ The Panel is a **project steering board** with one shared layout, typography, sp
   - On **Dashboard:** Tabular-aligned status filter pills + `Areas | DAG` switch.
   - On **Documents:** Click-to-copy path + `</> Edit` and `Note to Agent`.
 - **Dashboard:** Mission line + Needs attention bar (auto-collapsed when `>3` items or in DAG mode) + Child units grid + fluid auto-height Area cards or interactive `312×216` DAG canvas.
-- **Active work view:** Structured cards for active streams (filtering out `done`/`completed`/`archived`/`cancelled` stages) with status badge, objective, current state bullets, linked spec pills, task counts, and `Open`.
+- **Active work view:** Structured cards for active streams from `work/` with status badge, objective, current state bullets, linked spec pills, task counts, and `Open`.
 - **Document view & Changes drawer:** Editorial reading surface with themed status metadata pills, `marked.js` rendering, plain-Markdown `</> Edit`, `Referenced by` backlinks, and deduplicated unified-diff handoff.

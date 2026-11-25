@@ -186,19 +186,6 @@ class PanelTest(unittest.TestCase):
         self.assertNotIn("docdoki/notes/evidence.md", model["documents"])
         self.assertIn("docdoki/notes/evidence.md", model["backlinks"][A])
 
-    def test_legacy_spec_abstract_and_stages_still_load(self):
-        with tempfile.TemporaryDirectory(prefix="docdoki-legacy-") as tmp:
-            legacy = Path(tmp)
-            write(legacy, "docdoki/northstar.md", "# Northstar\n")
-            write(legacy, "docdoki/spec_abstract.md", "# Abstract\n\n## Human decisions\n\n- Keep legacy working.\n")
-            write(legacy, "docdoki/specs/x.md", "---\npurpose: X\n---\n# X\n")
-            write(legacy, "docdoki/stages/follow-x-2026-09-01.md", "# Legacy stage\n\n## Objective\n\nWork on [[x]].\n")
-            model = graph.build_graph(legacy / "docdoki")
-            self.assertEqual(model["meta"]["overviewPath"], "docdoki/spec_abstract.md")
-            self.assertEqual(len(model["work"]), 1)
-            self.assertEqual(model["work"][0]["specs"], ["x"])
-            self.assertEqual(len(model["decisions"]), 1)
-
     def test_full_library_search_includes_unopened_notes_and_overrides(self):
         hits = graph.search_library(self.root / "docdoki", "UniqueSearchTokenEXDEV")
         self.assertEqual([h["path"] for h in hits], ["docdoki/notes/evidence.md"])

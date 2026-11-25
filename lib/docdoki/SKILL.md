@@ -21,9 +21,9 @@ Read [Philosophy](references/philosophy.md) for underlying principles and [Schem
 Find the nearest applicable `<unit>/docdoki/` (following child unit links in `northstar.md` when work belongs to a child unit). Do not adopt an unrelated repository merely because this skill exists.
 
 - `northstar.md` — **Intent:** mission, success criteria, hard constraints, parent/child units.
-- `overview.md` — **Human steering surface:** system architecture, area map, and `## Open decisions` (legacy libraries may use `spec_abstract.md`).
+- `overview.md` — **Human steering surface:** system architecture, area map, and `## Open decisions`.
 - `specs/<name>.md` — **Design contracts:** decided obligations (or `status: proposed` drafts awaiting review), `purpose`, `area`, `progress`, `after`, and `covers`.
-- `work/<slug>.md` — **Active work:** linked `specs`, `scope`, current state, gaps, checks, next actions, and handoffs; closed work moves to `work/archive/` (legacy libraries may use `stages/`).
+- `work/<slug>.md` — **Active work:** linked `specs`, `scope`, current state, gaps, checks, next actions, and handoffs; closed work moves to `work/archive/`.
 - `notes/<topic>.md` — **Durable knowledge:** methods, gotchas, research, rejected options, and verification evidence, linked via `relates` or `covers`.
 - `private/` — **Local-only overlay** mirroring `specs/`, `work/`, and `notes/`, excluded via `.gitignore`.
 

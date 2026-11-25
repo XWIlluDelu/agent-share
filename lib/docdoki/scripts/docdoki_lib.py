@@ -1,7 +1,7 @@
 """Shared stdlib core for DocDoki validation, lookup, frontmatter I/O, and Panel.
 
 Single source of truth for:
-- Document discovery (northstar, overview/spec_abstract, specs, work/stages, notes, private/)
+- Document discovery (northstar, overview, specs, work, notes, private/)
 - Lossless YAML frontmatter subset (scalars, block/folded scalars, flow/block lists)
 - Wiki-link, Markdown-link, and frontmatter reference extraction
 - Path-based privacy boundary verification
@@ -19,8 +19,8 @@ from collections import Counter, deque
 from pathlib import Path
 from urllib.parse import unquote
 
-SECTION_DIRS = ("specs", "work", "stages", "notes")
-TOP_DOCS = ("northstar.md", "overview.md", "spec_abstract.md")
+SECTION_DIRS = ("specs", "work", "notes")
+TOP_DOCS = ("northstar.md", "overview.md")
 PROGRESS_VALUES = (None, "not-started", "in-progress", "blocked", "done")
 STATUS_VALUES = (None, "proposed", "decided")
 
@@ -545,7 +545,7 @@ def catalog_entry(path: Path, root: Path) -> dict:
     parts = Path(relative).parts
     if "specs" in parts:
         kind = "spec"
-    elif "work" in parts or "stages" in parts:
+    elif "work" in parts:
         kind = "work"
     elif "notes" in parts:
         kind = "note"
