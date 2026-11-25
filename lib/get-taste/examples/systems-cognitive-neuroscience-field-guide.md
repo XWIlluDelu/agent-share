@@ -1,201 +1,195 @@
 # Systems and cognitive neuroscience: Core concepts
 
-> This guide helps agents acquire shared scientific background, recognize the field's terminology and writing conventions, and develop informed research judgment. It focuses on higher cognition, with particular attention to mathematics, physics, reasoning, and language.
-
-Systems neuroscience studies how interacting neurons and circuits support behavior. Cognitive neuroscience connects their activity with the organization of perception, memory, knowledge, and thought. Behavioral experiments, neural recordings, computational models, and interventions provide complementary ways to study these relationships. The organizing questions are what information is available, how it is structured, how experience changes it, and how it becomes useful for the current task.
+Systems neuroscience investigates how interacting neurons and circuits support behavior, while cognitive neuroscience connects circuit activity to perception, memory, knowledge, and thought—with particular attention here to mathematics, physics, reasoning, and language. Behavioral experiments, neural recordings, computational models, and targeted interventions provide complementary evidence. Across subfields, the organizing questions are what information a system represents, how that structure is formatted, how experience reshapes it, and how downstream circuits put it to use.
 
 ## 1. Neural systems, experiments, and data
 
 ### Organization across scales
 
-Neurons integrate synaptic inputs and generate action potentials, or **spikes**. Membrane properties, dendrites, and synaptic interactions shape their responses. Feedforward pathways transform inputs, feedback returns information to earlier processing stages, and recurrent connections allow previous activity to influence subsequent processing. A recorded **population** is a sample of jointly analyzed neurons; a **circuit** additionally concerns their connectivity and interactions.
+Neurons integrate synaptic inputs and fire action potentials, or **spikes**, shaped by membrane properties, dendrites, and synaptic interactions. Feedforward pathways transform inputs, feedback pathways send signals to earlier stages, and recurrent connections allow past activity to shape ongoing processing. A recorded **population** is a sample of jointly analyzed neurons; a **circuit** additionally specifies their connectivity and interactions.
 
-Functional specialization coexists with distributed processing. Sensory and association systems transform and combine information; hippocampal systems contribute to episodic and relational memory; temporal systems support aspects of conceptual knowledge and language. The **multiple-demand (MD) network**, spanning frontal and parietal regions, participates across tasks with different content. Its activity can reflect the organization of relevant information, rules, and successive subgoals. As goals change, these populations can flexibly express different task variables.
+Functional specialization coexists with distributed computation. Sensory and association areas transform and combine inputs; hippocampal systems support episodic and relational memory; temporal systems contribute to conceptual knowledge and language. The **multiple-demand (MD) network**, spanning frontal and parietal cortex, engages across diverse tasks, dynamically encoding task-relevant information, rules, and subgoals as behavioral demands shift.
 
-Language-selective and MD populations can occupy nearby territory while having different response profiles. **Functional localizers** use task contrasts to identify populations with particular response profiles, typically in data independent of the target comparison. They complement anatomical labels. This matters when comparing language, mathematics, and reasoning: understanding a verbal instruction, representing a mathematical relation, maintaining an intermediate result, and selecting an answer make different demands within one trial.
+Language-selective and MD populations often lie side by side yet exhibit distinct response profiles. **Functional localizers** identify such populations via independent task contrasts, complementing anatomical landmarks. This distinction matters whenever language, mathematics, and reasoning intersect: parsing a verbal instruction, representing a mathematical relation, holding an intermediate value, and selecting a response place separate demands within a single trial.
 
-Evidence from functional imaging and some patients with severe language impairment shows that particular nonlinguistic calculations or reasoning abilities can remain available when language processing is disrupted. Such dissociations motivate distinguishing the mature systems used for these operations. Language can nevertheless contribute to acquiring concepts, communicating explanations, or using a verbal strategy. Adult functional organization and the developmental role of language are therefore complementary questions.[^functional-organization]
+Imaging studies and patients with severe language impairment show that nonlinguistic calculation and reasoning can persist even when language processing is disrupted. Such dissociations motivate separating mature language systems from nonlinguistic reasoning, while leaving room for language in concept acquisition, communication, and verbal strategy—making adult functional organization and developmental roles complementary questions.[^functional-organization]
 
 ### What the measurements capture
 
 | Measurement | Common data | Scientific interpretation |
 |---|---|---|
-| Behavior, eye tracking, and movement | Choices, reaction times, continuous reports, gaze, pupil size, trajectories | Performance, information sampling, strategy, and process timing. Movement and arousal can be explanatory variables rather than merely nuisance signals. |
-| Intracellular electrophysiology | Membrane voltage and currents | Current clamp records voltage under controlled current injection; voltage clamp measures the current required to hold a command voltage. |
-| Extracellular electrophysiology | Waveforms, sorted spike times, single-unit and multi-unit activity | Event-based samples of neuronal output. Spike sorting estimates which events belong to which putative units. |
-| Local field potentials (LFP), electrocorticography (ECoG), stereo-EEG (sEEG), electroencephalography (EEG), and magnetoencephalography (MEG) | Electrical or magnetic time series | Population currents observed at different locations and spatial scales; source geometry and signal mixing shape the measurements. |
-| Calcium imaging | Fluorescence movies, cellular traces, inferred events | Indicator-dependent activity signals. Motion correction, cell extraction, and activity inference introduce successive estimation steps. |
-| Functional MRI (fMRI) | Blood-oxygen-level-dependent (BOLD) time series and voxel patterns | Hemodynamic responses from which task effects or activity patterns are estimated. |
+| Behavior, eye tracking, and movement | Choices, reaction times, continuous reports, gaze, pupil size, trajectories | Index performance, sampling, strategy, and timing. Movement and arousal often carry explanatory signal rather than mere nuisance variance. |
+| Intracellular electrophysiology | Membrane voltage and currents | Current clamp injects current to record voltage; voltage clamp holds membrane voltage to measure ionic or synaptic currents. |
+| Extracellular electrophysiology | Waveforms, sorted spike times, single- and multi-unit activity | Event-based samples of neuronal output; spike sorting assigns waveforms to putative units. |
+| Local field potentials (LFP), electrocorticography (ECoG), stereo-EEG (sEEG), electroencephalography (EEG), and magnetoencephalography (MEG) | Electrical or magnetic time series | Spatially summed population currents shaped by source geometry, volume conduction, and electrode placement. |
+| Calcium imaging | Fluorescence movies, cellular traces, inferred events | Indicator-dependent signals requiring successive estimation steps (motion correction, cell extraction, activity deconvolution). |
+| Functional MRI (fMRI) | Blood-oxygen-level-dependent (BOLD) time series and voxel patterns | Indirect hemodynamic signals from which task effects or multivoxel patterns are estimated. |
 
-Field potentials are not measurements of mean firing rate. Referencing, volume conduction, spatial summation, and recording geometry affect their relationships.[^fields]
+Field potentials do not directly measure mean firing rate: referencing, volume conduction, spatial summation, and recording geometry all mediate their relationship to spiking.[^fields]
 
-Calcium indicator kinetics spread the fluorescence response to brief spiking over time. Deconvolution uses an assumed response model to estimate underlying activity. A fluorescence trace, inferred spike activity, and a fitted latent trajectory are therefore distinct quantities, each with its own uncertainty.[^neural-data]
+Similarly, calcium indicator kinetics smear brief spiking over time, and deconvolution estimates underlying activity under an assumed response model. Fluorescence traces, inferred spike rates, and fitted latent trajectories therefore carry distinct interpretations and uncertainties.[^neural-data]
 
-Optogenetics, electrical stimulation, pharmacology, transcranial magnetic stimulation (TMS), and lesions are **interventions** that alter neural systems. Their effects are studied through behavioral changes and neural responses.
+Optogenetics, electrical stimulation, pharmacology, transcranial magnetic stimulation (TMS), and lesions act as **interventions** that perturb neural systems, evaluated jointly through neural and behavioral effects.
 
 ### Tasks and sampling
 
-A **trial** is an experimental repetition, a **condition** specifies task-variable settings, and a **session** is a recording period. Delayed comparison tasks separate sample presentation, retention, comparison, and response; contextual judgments vary which stimulus dimension matters; feedback tasks expose learning from successive outcomes. These relatively simple human and nonhuman-primate tasks make useful bridges to richer cognition.
+A **trial** is a single experimental repetition, a **condition** specifies task-variable settings, and a **session** is one recording period. Delayed comparisons separate encoding, maintenance, comparison, and response; contextual decisions vary which stimulus dimension governs choice; feedback tasks probe learning from outcomes. Such compact human and nonhuman-primate tasks bridge physiology to higher cognition.
 
-Event alignment is part of an analysis. A brief response occurring just before an action can appear sustained when averaged relative to stimulus onset if reaction times vary. Trial averages emphasize reproducible structure; single trials preserve timing variation, errors, movement, and internal state.
+Event alignment shapes what an analysis reveals. A brief pre-movement burst can appear sustained when averaged to stimulus onset across variable reaction times. Trial averages highlight reproducible event-locked structure, whereas single trials preserve timing jitter, errors, movement, and internal state.
 
-Trials, cells, sessions, stimuli, and individuals provide different sampling units. A **pseudo-population** assembled across sessions preserves condition-related responses but not actual shared trial fluctuations. Intracranial human recordings additionally reflect clinically determined coverage. Cross-species comparisons are most useful when they specify the task, learned competence, and computation being compared.
+Trials, neurons, sessions, stimuli, and individuals define distinct sampling units. A **pseudo-population** pooled across nonsimultaneous sessions preserves condition-averaged responses but cannot recover true shared single-trial fluctuations. Human intracranial recordings also reflect clinically determined coverage. Cross-species comparisons work best when they specify the task, learned competence, and computation being compared.
 
 ## 2. Cognition: Knowledge, structure, and use
 
 ### Memory, attention, and control
 
-**Episodic memory** concerns particular experiences; **semantic memory** supports concepts and knowledge that can be used across situations. Semantic cognition includes both knowledge organization and the controlled retrieval of task-relevant information. Recognizing a hammer as a tool and judging whether it is metallic draw on different aspects of the same concept. The hub-and-spoke framework connects modality-related features with cross-modal conceptual integration.
+**Episodic memory** encodes specific experiences; **semantic memory** stores conceptual knowledge reusable across contexts. Semantic cognition spans both conceptual organization and controlled retrieval: recognizing a hammer as a tool and judging whether it is metallic draw on different features of the same concept. The hub-and-spoke framework links modality-specific features to cross-modal conceptual integration.
 
-**Attention** prioritizes information. **Working memory** keeps information available for ongoing activity. **Cognitive control** allows goals and context to organize processing and action. Remembering an item, giving it priority, selecting it for an operation, and executing the resulting response are distinguishable accomplishments. Persistent firing, changing population patterns, and altered responses to subsequent inputs offer different windows onto these processes.
+**Attention** prioritizes information, **working memory** maintains it for ongoing computation, and **cognitive control** aligns processing and action with current goals. Remembering an item, prioritizing it, selecting it for an operation, and executing a response are separable stages revealed differently by persistent firing, dynamic population trajectories, and altered responses to new inputs.
 
-Panichello and Buschman asked monkeys to remember colors at two locations and later select one for report. Color information initially occupied location-dependent population structures; after selection, the selected information became better aligned for a common readout. Varying the report color wheel's orientation dissociated remembered color from a fixed saccade direction. Selection thus involved both priority and a change in the format available for use. These subspaces are defined by weighted combinations of neurons; a neuron can contribute to more than one encoding direction.[^memory-selection]
+Panichello and Buschman trained monkeys to remember colors at two locations and later select one for report. Color representations initially occupied location-specific population subspaces; after selection, the chosen item rotated into a shared subspace aligned for readout. Varying the report color wheel's orientation dissociated remembered color from fixed saccade direction. Selection thus combined prioritization with representational reformatting across weighted neural combinations, where individual neurons participate in multiple subspaces.[^memory-selection]
 
 ### Number, mathematical structure, and space
 
-Approximate quantity discrimination, exact counting, symbolic notation, and mathematical inference are related but distinct abilities. Reciting a number sequence does not by itself establish cardinal meaning. Counting coordinates one-to-one assignment, stable order, and the relation between the final number word and the size of the set.
+Approximate quantity discrimination, exact counting, symbolic notation, and mathematical inference are related yet distinct capacities. Reciting number words does not by itself establish cardinality; exact counting coordinates one-to-one correspondence, stable order, and the cardinal principle linking the final count word to set size.
 
-Mathematical learning reorganizes units and operations. Place value allows 402 to be regrouped as three hundreds, nine tens, and twelve ones. Fractions require coordinating a quantity with its unit and revising familiar whole-number expectations: multiplication by one half reduces a positive quantity. Conceptual and procedural knowledge can develop reciprocally, as understanding supports operations and their use reveals new relationships.
+Mathematical learning repeatedly reorganizes units and operations. Place value allows 402 to be regrouped as three hundreds, nine tens, and twelve ones; fractions require coordinating magnitude with unit size and revising whole-number intuitions (multiplying by one-half shrinks a positive quantity). Conceptual understanding and procedural fluency develop reciprocally as each illuminates the other.
 
-Geometry similarly distinguishes familiar appearance, transformation, category membership, and proof. Rotation preserves shape properties while changing orientation; an inclusive definition makes a square a special case of a rectangle. Checking examples supports a conjecture, whereas proof establishes why a conclusion holds for arbitrary instances satisfying the premises. Symbols, diagrams, and spatial arrangements help organize these operations by making quantities, groupings, and intermediate results available for manipulation.
+Geometry likewise separates appearance, transformation, category membership, and proof. Rotation preserves shape while changing orientation; inclusive definitions make every square a rectangle. Testing examples supports a conjecture, whereas proof explains why a conclusion holds for all instances satisfying the premises. Symbols, diagrams, and spatial layouts scaffold these operations by keeping quantities, groupings, and intermediate results ready for manipulation.
 
 ### Learning, development, and expertise
 
-Learning can change knowledge, the efficiency of an operation, or the probability of selecting a strategy. Faster arithmetic may reflect more frequent fact retrieval rather than uniformly faster calculation. Retention tests ask what remains available; transfer tests ask whether it can be recognized and used in a new setting. Errors also help distinguish these processes: retrieving a neighboring fact differs from applying a correct procedure to the wrong intermediate quantity.
+Learning can expand knowledge, speed up an operation, or shift strategy selection—faster arithmetic often reflects switching from calculation to direct fact retrieval. Retention tests measure persistence, while transfer tests probe recognition and reuse in new contexts. Error patterns help separate mechanisms: retrieving a neighboring fact differs from executing a valid procedure on the wrong intermediate quantity.
 
-Qin and colleagues related longitudinal changes in children's arithmetic strategies to fMRI responses during addition. Greater use of retrieval was accompanied by increased hippocampal responses and decreased responses in parts of frontoparietal cortex. Adolescent and adult comparison groups showed lower hippocampal responses and more stable patterns across different problems. Within-child change and between-age comparisons provide different parts of this developmental picture. Establishing retrievable knowledge and using established knowledge can therefore involve different neural changes.[^learning]
+Qin and colleagues linked longitudinal shifts in children's arithmetic strategies to fMRI activity during addition. Increased retrieval correlated with rising hippocampal activation and declining frontoparietal activation, whereas adolescents and adults showed lower hippocampal responses and more stable multivoxel patterns across problems. Combining within-child longitudinal change with cross-sectional age comparisons showed that building retrievable knowledge and deploying consolidated knowledge engage distinct neural dynamics.[^learning]
 
-**Plasticity** concerns changes in the neural system, including synaptic efficacy and cellular excitability; learning describes changes in behavior or computation. **Consolidation** concerns processes that stabilize and reorganize memories over time. Practice can strengthen a useful operation, but flexible expertise also involves recognizing its conditions of application and reorganizing a problem when familiar procedures no longer fit.
+**Plasticity** denotes neural change (synaptic efficacy or intrinsic excitability), **learning** denotes behavioral or computational change, and **consolidation** denotes the stabilization and reorganization of memories over time. Practice sharpens routine operations, whereas flexible expertise also knows when a procedure applies and when a problem needs restructuring.
 
 ### Physical understanding and causal reasoning
 
-Physical prediction involves objects, relations such as support or collision, uncertain initial states, and possible outcomes. Simulation models propagate estimated states forward; rules and learned regularities can also support prediction. The required output matters: drawing a released pendulum's trajectory can elicit different judgments from choosing when to release it or where to catch it. These differences help explain how accurate action predictions can coexist with poor explicit accounts.[^physics]
+Physical prediction tracks objects, relations such as support or collision, uncertain initial states, and plausible outcomes. Mental simulation propagates state estimates forward, complemented by rules and learned regularities. Output format matters: sketching a released pendulum's path can diverge sharply from timing when to release or where to catch it, showing how accurate action prediction coexists with flawed explicit reasoning.[^physics]
 
-Causal knowledge includes **structure**—which variables influence which—and **strength**—the magnitude of an influence under an assumed mechanism. Observing a variable differs from intervening on its generating process. Counterfactual reasoning additionally uses evidence about what actually happened to infer how that event would have unfolded under a change.
+Causal knowledge distinguishes **structure** (which variables influence which) from **strength** (influence magnitude under an assumed mechanism). Observing a correlation differs from intervening on the generating process, and counterfactual reasoning uses evidence from what actually occurred to evaluate how the event would have unfolded under an alternative cause.
 
-Scientific learning can introduce variables, reorganize explanations, and change when existing knowledge is retrieved. Retrieval of scientific knowledge remains sensitive to time pressure, wording, and familiarity. Expertise also changes which similarities are informative: problems may be grouped by a solution principle rather than by their visible objects.
+Scientific learning introduces new variables, restructures explanations, and reshapes retrieval cues, yet access to formal concepts remains sensitive to time pressure, phrasing, and familiarity. Expertise shifts which similarities guide transfer—grouping problems by underlying principle rather than surface objects.
 
 ### Relations, logic, and language
 
-A relation distinguishes **roles** from their current **fillers**. A teacher lending a book to a student and a librarian lending a camera to a photographer share a structure despite different participants. Analogical transfer involves retrieving a relevant example, mapping its relationships, and adapting its solution. Understanding a supplied analogy and spontaneously finding one are different abilities.
+A relation separates **roles** from their **fillers**: a teacher lending a book to a student and a librarian lending a camera to a photographer share relational structure across disjoint participants. Analogical transfer requires retrieving a relevant source, mapping its relations, and adapting its solution—and spontaneously discovering an analogy is far harder than understanding one supplied outright.
 
-**Compositionality** concerns how an interpretation depends on components and their organization. “The dog chased the person” and its role-reversed counterpart share words but express different events. Scope also matters: “Every student read a book” can allow different books for different students, whereas “There is a book every student read” requires a shared book. Reusable components must coexist with the bindings that determine the current instance.[^composition]
+**Compositionality** specifies how meaning arises from parts and their combination. "The dog chased the person" and its role-reversed counterpart share identical words yet denote different events. Quantifier scope similarly alters truth conditions: "Every student read a book" allows different books per student, whereas "There is a book every student read" requires one shared book. Reusable components must therefore pair with explicit bindings specifying the current instance.[^composition]
 
-Deductive validity concerns what follows from premises; cognitive accounts additionally explain how premises are interpreted, which possibilities are considered, and why particular errors occur. Sentence comprehension likewise builds usable structure over time: several words can become a phrase that participates as a unit in a larger expression. Across number concepts, phrases, and action plans, researchers can ask how components become larger units and how those units enter subsequent operations.
+Deductive validity defines what follows from premises; cognitive accounts further explain how people interpret premises, represent possibilities, and make systematic errors. Sentence comprehension likewise builds hierarchical structure incrementally, combining words into phrases that act as units in larger expressions. Across number, language, and action planning, a central question is how parts chunk into reusable units for downstream operations.
 
 ## 3. Models and scientific explanation
 
 ### Explanatory roles and model families
 
-Marr's levels distinguish the computational problem, the representations and algorithms used to solve it, and the physical implementation. A separate distinction concerns explanatory role: descriptive models establish regularities, process or mechanistic models specify how they arise, and normative models ask what solution is appropriate under stated objectives and constraints. Each can contribute to an explanation, and one model can serve several roles.
+Marr's levels separate the computational problem, the representations and algorithms that solve it, and the physical implementation. Independently, models differ in explanatory role: descriptive models characterize regularities, process or mechanistic models specify how they arise, and normative models derive solutions for stated objectives and constraints. A single model can contribute across multiple roles.
 
-| Model family | Retained variables and operations | Typical explanatory work |
+| Model family | Core variables and operations | Typical explanatory work |
 |---|---|---|
 | Signal detection and evidence accumulation | Noisy evidence, criterion, starting point, decision boundary | Sensitivity, bias, choices, and reaction-time distributions. |
-| Learning and probabilistic models | Values, beliefs, prediction errors, state estimates, updating rules | Feedback effects, adaptation, uncertainty, and causal inference. |
-| Relational and compositional models | Objects, roles, bindings, rules, structured operations | Analogy, systematic generalization, reasoning, and interpretation. |
-| Neural response models | Stimulus features, task variables, spike history, observation distributions | Predicting measured responses and separating conditional relationships. |
-| Population and task-trained network models | Shared states, inputs, connectivity, dynamics, and readouts | Candidate computations and their correspondence with behavior and neural activity. |
+| Learning and probabilistic models | Values, beliefs, prediction errors, state estimates, update rules | Feedback learning, adaptation, uncertainty, and causal inference. |
+| Relational and compositional models | Objects, roles, bindings, rules, structured operations | Analogy, systematic generalization, reasoning, and language interpretation. |
+| Neural response models | Stimulus features, task covariates, spike history, observation models | Response prediction and separation of conditional effects. |
+| Population and task-trained networks | Shared states, inputs, connectivity, dynamics, readouts | Candidate circuit computations compared against behavior and neural data. |
 
-A diffusion decision model links evidence quality, response caution, and nondecision time to joint predictions of choices and reaction times. Considering accuracy together with the shapes of correct and error reaction-time distributions helps distinguish changes in these processes.
+Diffusion decision models link drift rate (evidence quality), boundary separation (caution), and nondecision time to joint predictions of choices and reaction times; examining accuracy alongside correct and error RT shapes separates these parameters.
 
-Bayesian inference combines prior beliefs with the likelihood of evidence to obtain a posterior. A simple learning rule, $Q_{t+1}=Q_t+\alpha(r_t-Q_t)$, updates the selected option's value $Q$ toward outcome $r$ at learning rate $\alpha$. Learning rate, choice policy, forgetting, and choice persistence are separate modeling decisions. Values or prediction errors can then enter neural analyses as model-generated regressors, carrying their behavioral assumptions with them.[^behavior-models]
+Bayesian inference combines priors with likelihoods to form posteriors. A basic reinforcement-learning rule, $Q_{t+1}=Q_t+\alpha(r_t-Q_t)$, shifts the chosen option's value $Q$ toward outcome $r$ at learning rate $\alpha$. Learning rate, choice policy, forgetting, and perseveration are independent modeling choices; when model-derived values or prediction errors enter neural regressions, they carry those behavioral assumptions with them.[^behavior-models]
 
 ### Population dynamics and readout
 
-A population activity pattern is a point in state space; its evolution forms a trajectory. A state-space model specifies both how hidden states evolve and how they generate observations. A trajectory describes a particular realization, while dynamics describe the updating process. Low-dimensional coordinates become cognitively informative through their relationships with task variables, behavior, and model operations.[^neural-data]
+A population activity pattern defines a point in state space whose evolution traces a trajectory. State-space models specify both latent dynamics and an observation mapping; low-dimensional trajectories gain cognitive meaning through their ties to task variables, behavior, and model operations.[^neural-data]
 
-A continuous-time description is $\dot{\mathbf x}=F(\mathbf x,\mathbf u)$, with state $\mathbf x$ and input $\mathbf u$. With input held fixed, a **fixed point** has zero state derivative. An **attractor** is a set toward which nearby trajectories converge; an attracting fixed point is one example. Attractor models provide accounts of memory maintenance and recovery, while transient dynamics can organize sequential processing. External inputs can also drive trajectories, and changing a cue can change the effective dynamics. Recurrent computation and input-driven evolution are therefore often studied together.
+In continuous time, $\dot{\mathbf x}=F(\mathbf x,\mathbf u)$ relates state $\mathbf x$ and input $\mathbf u$. With input fixed, a **fixed point** satisfies $F(\mathbf x,\mathbf u)=\mathbf 0$, and an **attractor** draws nearby trajectories toward itself. Attractors model memory maintenance and error recovery, whereas transient dynamics organize sequential computation. External inputs steer trajectories and contextual cues can reconfigure effective dynamics, so recurrent and input-driven mechanisms are routinely analyzed together.
 
-A stable memory need not imply an unchanging activity pattern. If activity changes along directions that do not affect a content-sensitive readout, that readout can remain stable while individual neurons vary. Conversely, selecting an item can reformat its population representation for a subsequent operation. These relationships between content and neural activity can be studied through task timing and cross-time or cross-condition readouts. A **subspace** is linear; a **manifold** can be curved.
+Stable memory does not require static neural firing. Activity can drift along null directions of a content-sensitive readout while preserving a stable readout, or rotate upon selection into a format usable by downstream operations—patterns diagnosed via cross-time and cross-condition decoding. A **subspace** is linear, whereas a **manifold** may be curved.
 
-In Mante and colleagues' contextual decision task, monkeys judged either motion or color in the same stimulus. Prefrontal recordings and a trained recurrent network suggested how context could change the influence of incoming information on subsequent integration. Irrelevant information could enter activity without controlling the choice.[^context]
+In Mante and colleagues' contextual decision task, monkeys judged either motion or color in the same stimulus. Prefrontal recordings and a trained RNN showed how context can gate incoming sensory evidence into selective integration, allowing irrelevant features to enter population activity without driving choice.[^context]
 
 ### Perturbations and causal contribution
 
-In a mouse delayed-action task, Li and colleagues found that a choice-related population component could recover after transient unilateral inhibition while other components remained displaced.[^perturbation]
+In a mouse delayed-action task, Li and colleagues showed that a choice-related population mode recovered after transient unilateral inhibition even while other population modes remained displaced.[^perturbation]
 
-Optogenetic targeting and stimulation timing help identify contributions of cells, pathways, and task stages. Actual neural effects can spread through a network and outlast the input. Behavioral bias, sensitivity, reaction time, and recovery help specify what changed.
+Targeted optogenetics and precise timing help isolate contributions of cell types, pathways, and task epochs. Because perturbation effects spread through recurrent circuits and outlast stimulation, behavioral bias, sensitivity, latency, and neural recovery jointly constrain causal interpretation.
 
 ### Choosing abstractions and evaluating explanations
 
-A useful abstraction preserves the distinctions required by the question. Mathematical learning may require units and operations; analogy requires relational correspondence; a decision task may require evidence, context, and readout. Explanatory economy depends on what the model makes understandable, not only on its size.
+Useful abstractions keep the distinctions the question demands—units and operations for arithmetic, relational mappings for analogy, evidence and readout for decisions. Explanatory economy turns on insight, not model size alone.
 
-Scientific progress often makes a vague question concrete: separating knowledge from retrieval, giving a cognitive operation a time-varying predictor, or identifying which activity component recovers with behavior. A reproducible phenomenon, an improved estimator, and a candidate mechanism can each be substantive contributions.
+Progress often sharpens a broad question into a concrete contrast: separating stored knowledge from retrieval, predicting a cognitive step over time, or identifying which neural mode recovers alongside behavior. Reproducible phenomena, better estimators, and candidate mechanisms are all substantive contributions.
 
-Evidence is interpreted at the level and stage of the claim. Exploratory structure can merit investigation before its mechanism is settled, and a model can reveal useful variables while its biological implementation remains open. Alternative accounts become informative when they differ on errors, timing, learning, transfer, or intervention responses. These comparisons help identify what an explanation accounts for and where further work would be informative.
+Evidence matches the claim and research stage: exploratory patterns merit study before mechanisms are settled, and models can isolate informative latent variables before their biological implementation is known. Competing accounts become decisive when they diverge on errors, timing, learning, transfer, or perturbation responses.
 
 ## 4. Analyzing behavior and neural data
 
 ### Behavioral and neural response measures
 
-| Question | Common analyses | What the result describes |
+| Question | Common analyses | What the result captures |
 |---|---|---|
-| How does evidence affect behavior? | Psychometric curves, thresholds, signal detection measures | Sensitivity, choice bias, and lapse-related changes; threshold definitions depend on the task. |
-| What process produces a response? | Reaction-time distributions, continuous-error models, trial-history models | Timing, precision, wrong-item reports, strategy mixture, and learning. |
-| How does a neuron respond? | Raster plots, peristimulus time histograms (PSTHs), tuning curves, regression, point-process models | Event timing, condition effects, and responses conditional on inputs and history. |
-| How variable are responses within and across neurons? | Fano factor (count variance/mean), signal and noise correlations, covariance | Count variability, similarity of mean tuning, and shared within-condition fluctuations. |
-| How is activity organized in time? | Event-related responses, time-frequency power, phase consistency, burst analysis | Event locking, spectral structure, and intermittent activity. |
-| How are regions related? | Cross-correlation, coherence, conditional-history and effective-connectivity models | Statistical dependence or model-based influence under specified observations and assumptions. |
+| How does evidence shape behavior? | Psychometric curves, thresholds, signal detection measures | Sensitivity, response bias, and lapse rate (threshold definitions are task-specific). |
+| What process generates responses? | RT distributions, continuous-error models, trial-history models | Timing, precision, swap errors, strategy mixtures, and sequential learning. |
+| How does a neuron respond? | Raster plots, PSTHs, tuning curves, regression, point-process models | Event timing, condition selectivity, and dependence on inputs and spike history. |
+| How variable is activity within and across cells? | Fano factor (count variance/mean), signal and noise correlations, covariance | Trial-to-trial count variability, shared mean tuning, and shared within-condition fluctuations. |
+| How is activity structured in time? | Event-related potentials/fields, time–frequency power, phase consistency, burst analysis | Event locking, spectral structure, and transient rhythmic bursts. |
+| How do regions interact? | Cross-correlation, coherence, conditional-history and effective-connectivity models | Statistical dependence or model-based directed influence under stated assumptions. |
 
-Signal detection theory separates **sensitivity** from **criterion**. Under the equal-variance Gaussian model, $d'=\Phi^{-1}(H)-\Phi^{-1}(F)$, where $H$ and $F$ are hit and false-alarm rates and $\Phi^{-1}$ is the standard-normal quantile function. A participant can become more willing to answer “present” without gaining sensitivity. Psychometric functions relate stimulus strength to response probability; slope, position, and lapse parameters summarize different features of that relationship.
+Signal detection theory separates **sensitivity** from **criterion**: under an equal-variance Gaussian model, $d'=\Phi^{-1}(H)-\Phi^{-1}(F)$, where $H$ and $F$ are hit and false-alarm rates and $\Phi^{-1}$ is the standard-normal quantile function. Shifting willingness to respond "present" moves criterion without changing sensitivity. Psychometric slope, threshold, and lapse rate capture distinct features of stimulus–response mapping.
 
-Firing-rate estimates, usually in spikes/s, depend on the counting window. In a teaching example, eight spikes across forty trials in a 20 ms window give 0.2 spikes/trial, or 10 spikes/s. The raster still contains information about which trials contributed spikes and their timing. The Fano factor describes count variability for a specified condition and window; changing either can change the estimated variability.
+Firing-rate estimates (in spikes/s) depend on the counting window: for illustration, 8 spikes across 40 trials in a 20 ms window equal 0.2 spikes/trial, or 10 spikes/s, while the raster still preserves which trials spiked and when. The Fano factor likewise depends on both condition and window length.
 
 ### Signal processing and response models
 
-Filtering and normalization shape the analyzed quantity. A filter's temporal extent can blur event boundaries, and zero-phase filtering can spread an event-related change into earlier samples. Baseline subtraction preserves the signal's units; ratios, percentage changes, and z-scores express other comparisons. Standardizing each neuron before PCA changes its contribution to the variance structure.
+Filtering and normalization alter the measured quantity. Temporal filters blur event onsets, and zero-phase filters can leak post-event changes into pre-event samples. Baseline subtraction preserves original units, whereas ratios, percent changes, and z-scores express relative shifts. Standardizing neurons before principal component analysis (**PCA**) changes how strongly each cell shapes the variance spectrum.
 
-Generalized linear models for spikes specify an observation distribution and link function. In a log-linked spike model, a coefficient expresses a change in log rate; exponentiation gives the corresponding rate ratio. In fMRI's general linear model, event regressors are commonly convolved with a hemodynamic response function to predict BOLD. Coefficients depend on the design's scale and assumptions, while a t-statistic additionally incorporates uncertainty. A coefficient, a standardized statistic, and a raw signal amplitude therefore answer different questions despite appearing as similar-looking maps. The shared abbreviation **GLM** covers different modeling conventions.
+Generalized linear models for spikes pair an observation distribution with a link function: in a log-link model, each coefficient represents a change in log firing rate (a multiplicative rate ratio after exponentiation). In fMRI's general linear model, event regressors are convolved with a hemodynamic response function to predict BOLD; raw beta weights depend on design scaling, whereas $t$-statistics incorporate estimation uncertainty. Despite sharing the acronym **GLM**, these frameworks follow distinct conventions and answer different questions.
 
-Power, oscillation frequency, burst occurrence, and firing rate are different quantities. Averaging trial-wise power differs from taking the power of the averaged signal: strong activity with variable phase can yield substantial total power but a weak event-related average. **Inter-trial phase coherence (ITPC)** measures phase consistency across repetitions, whereas power retains amplitude information. Time-frequency estimates trade temporal against frequency precision. Spectral changes can involve rhythmic peaks, the aperiodic background, or more frequent brief events rather than continuous oscillation. Coherence measures a frequency-specific relationship between signals; its interpretation depends on the estimator, signal mixing, and possible common input.[^connectivity]
+Spectral power, oscillation frequency, burst rate, and firing rate are distinct quantities. Averaging single-trial power differs from taking the power of the trial-averaged signal: strong activity with jittered phase produces high total power but a weak event-related average. **Inter-trial phase coherence (ITPC)** measures phase alignment across trials without amplitude, while time–frequency transforms trade temporal against frequency resolution. Spectral shifts can arise from narrowband oscillations, broadband aperiodic slope changes, or brief bursts. Coherence captures frequency-specific coupling, but its interpretation depends on the estimator, volume conduction, and unobserved common input.[^connectivity]
 
 ### Population structure and information
 
-Principal component analysis (PCA) finds high-variance directions; factor analysis separates shared variability from unit-specific variance; latent dynamical models describe state evolution. PCA **loadings** give the weights defining an axis, while **scores** locate observations along it. Centering, scaling, and using single trials versus condition averages change the structure presented to the method.[^neural-data]
+PCA finds orthogonal directions of maximum variance; factor analysis separates shared from private variance; latent dynamical models explicitly govern state evolution. PCA **loadings** define the axes, while **scores** project observations onto them. Centering, scaling, and analyzing single trials versus condition averages all alter the extracted structure.[^neural-data]
 
-**Encoding** predicts activity from specified features; **decoding** predicts a variable from activity. **Representational similarity analysis (RSA)** compares condition relationships through a **representational dissimilarity matrix (RDM)**. RDM comparisons relate systems through matched stimuli or conditions, even when their neurons or measurement channels do not correspond.[^representations]
+**Encoding** predicts neural activity from stimulus or task features; **decoding** predicts external variables from activity. **Representational similarity analysis (RSA)** summarizes condition geometry in a **representational dissimilarity matrix (RDM)**, enabling comparisons across brains, modalities, or models whose channels do not correspond.[^representations]
 
-One source of discriminability is the separation of condition means relative to within-condition variability. Large mean differences can coexist with substantial overlap; modest differences can be reliable when variability along the distinguishing directions is small. High overall variance is therefore not equivalent to high task information. Information can also be carried by differences in temporal pattern or distribution shape.
+Discriminability depends on the separation of condition means relative to within-condition noise covariance: large mean differences can overlap heavily, while small shifts become reliable along low-noise directions. High variance therefore does not guarantee high task information, and information can also reside in temporal patterns or distribution shape.
 
-Distance choice determines what is retained. Correlation distance emphasizes pattern shape; Mahalanobis distance measures differences relative to noise covariance. **Whitening** expresses activity in coordinates where the estimated noise covariance is the identity. Cross-validated distances such as **crossnobis** use independent estimates to reduce noise bias. Sampling variation can produce negative estimates even though the underlying squared distance is nonnegative. RDM entries share conditions, so their apparent number does not equal the number of independent observations.
+Choice of distance metric determines what geometry is preserved. Correlation distance emphasizes relative pattern shape; Mahalanobis distance scales differences by noise covariance (**whitening** transforms coordinates so estimated noise covariance equals the identity). Cross-validated estimators such as **crossnobis** reduce noise-induced positive bias—allowing sampling noise to yield slightly negative estimates even though true squared distances are nonnegative. Because RDM entries share conditions, their pairs are not statistically independent.
 
-Cross-decoding asks whether a readout transfers across stimuli, contexts, or response mappings. Temporal generalization trains at one time and tests at others on held-out trials, describing when a readout remains usable or reappears. Comparing neural generalization with behavioral transfer helps relate changes in representation to changes in performance.
+Cross-decoding tests whether a readout transfers across stimuli, contexts, or response mappings; temporal generalization trains at one time point and tests across all others on held-out trials to track persistence and recurrence. Pairing neural generalization with behavioral transfer links representational format directly to performance.
 
 ### Prediction and statistical inference
 
 | Target | Common measures | Interpretation |
 |---|---|---|
-| Classification | Accuracy, balanced accuracy, ROC-AUC | Correct decisions, class-balanced performance, or ranking ability. |
-| Continuous responses | MSE, RMSE, MAE, correlation, test-set $R^2$ | Numerical error versus covariation; high correlation can coexist with scale and offset errors. |
-| Probabilistic models | Held-out log-likelihood, predictive density, deviance | Probability assigned to observations, including the modeled variability. |
-| Representational models | RDM correspondence, held-out response prediction, reliability, noise ceilings | Agreement under a particular measurement, noise level, and generalization target. |
+| Classification | Accuracy, balanced accuracy, ROC-AUC | Correct decisions, class-balanced performance, or threshold-free ranking. |
+| Continuous responses | MSE, RMSE, MAE, correlation, test-set $R^2$ | Numerical discrepancy versus linear covariation (high $r$ can mask scale/offset errors). |
+| Probabilistic models | Held-out log-likelihood, predictive density, deviance | Probability assigned to observed data, accounting for predicted uncertainty. |
+| Representational models | RDM correspondence, held-out response prediction, reliability, noise ceilings | Agreement relative to measurement reliability and the chosen generalization split. |
 
-MSE averages squared prediction errors; RMSE takes their square root and returns to the response's units; MAE averages absolute errors. Test-set $R^2=1-\mathrm{SSE}/\mathrm{SST}$ compares summed squared prediction error with variation about a specified mean reference. It can be negative and is not generally squared correlation. Likelihood improvement in bits/spike is relative to a specified baseline; it is not automatically stimulus–response mutual information. A noise ceiling estimates the level of agreement attainable given the reliability of the measurements and the chosen comparison.
+MSE averages squared errors, RMSE returns error to response units, and MAE averages absolute errors. Test-set $R^2=1-\mathrm{SSE}/\mathrm{SST}$ compares residual sum of squares to total variation about a reference mean; it can be negative and generally differs from $r^2$. Likelihood gains in bits/spike depend on the chosen baseline rather than automatically measuring stimulus–response mutual information. A noise ceiling estimates the maximum agreement achievable given data reliability for that specific metric.
 
-Training, model selection, and testing have different roles. Leaving out trials, stimuli, time blocks, sessions, or individuals asks different questions. Data-dependent preprocessing, feature selection, and alignment belong to the evaluated procedure. Parameter recovery and predictive checks help establish what a model can distinguish and which behavioral patterns it actually reproduces.[^behavior-models]
+Training, model selection, and testing must remain separate, and holding out trials, stimuli, time blocks, sessions, or participants tests distinct forms of generalization. Any data-dependent preprocessing, feature selection, or alignment belongs inside cross-validation folds. Parameter recovery and posterior predictive checks verify what a model can identify and which behavioral signatures it actually reproduces.[^behavior-models]
 
-Statistical inference should preserve repeated measurements and their sampling units. More neurons are not more independent animals. Hierarchical models, suitable resampling, and design-respecting permutations offer ways to retain this structure. Within-person contrasts exploit paired observations; **partial pooling** estimates individual differences while sharing information across individuals. Multiple-comparison procedures address different error-control targets; a significant cluster is not a separate corrected test of every point or a precise estimate of effect onset. Effect sizes and uncertainty remain informative alongside significance.
+Statistical inference must respect the sampling hierarchy: recording more neurons does not increase the number of independent animals. Hierarchical models, block resampling, and design-respecting permutations preserve dependency structure; within-subject contrasts leverage paired measurements, while **partial pooling** estimates individual differences while sharing strength across subjects. Multiple-comparison methods control different error rates—a significant cluster does not constitute a corrected test at each individual time point or a precise onset estimate. Report effect sizes and uncertainty alongside significance.
 
 ## 5. Terminology and reporting
 
-Several recurring terms refer to different objects or comparisons across tasks and measurement scales.
-
-| Terms | Useful distinction |
+| Terms | Key distinction |
 |---|---|
-| Representation / readout | How information is organized versus how it is used by a downstream operation. |
-| Selectivity / mixed selectivity | Differential responses to conditions versus sensitivity to several variables, including their interactions. |
-| Abstraction / invariance / generalization | Reusable structure, preservation under a specified transformation, and performance across specified unseen conditions. |
-| Recurrent / recursive | Loops of neural interaction versus rules applied within structures they generate. |
-| Inhibition / suppression | May concern synapses, activity, actions, or competing knowledge; the biological and cognitive usages have different objects. |
-| Signal / noise | Defined relative to measured conditions and the model; unexplained variation need not be biologically irrelevant. |
-| Reliability / robustness / recovery | Consistency across repetitions, preservation under specified changes, and return of a specified property. |
+| Representation / readout | How information is structured vs. how a downstream circuit extracts it. |
+| Selectivity / mixed selectivity | Differential condition responses vs. joint sensitivity to multiple variables and their interactions. |
+| Abstraction / invariance / generalization | Reusable structure vs. preservation under a transformation vs. performance on unseen conditions. |
+| Recurrent / recursive | Closed loops of neural interaction vs. rules applied inside structures they generate. |
+| Inhibition / suppression | Applies to synapses, firing rates, actions, or competing memories; specify the level. |
+| Signal / noise | Relative to the covariates and mean model; unexplained variance may still be structured. |
+| Reliability / robustness / recovery | Repeatability vs. stability under perturbation vs. return of a specific property. |
 
-Research language is most informative when it names the measured quantity, comparison, and scope. Illustrative formulations include: “Rule decoding generalized to a new response mapping”; “Adding spike-history terms improved held-out likelihood”; and “Choice-related activity recovered while other population components remained displaced.”
+Effective reporting names the measured quantity, comparison, and scope directly—for example: "Rule decoding generalized to a new response mapping"; "Adding spike-history terms improved held-out log-likelihood"; "Choice-related activity recovered after perturbation while other population modes remained displaced."
 
 ## 6. Selected references
-
-These reviews and empirical anchors are entry points, not an exhaustive bibliography.
 
 [^functional-organization]: Fedorenko, Piantadosi & Gibson (2024). [Language is primarily a tool for communication rather than thought](https://doi.org/10.1038/s41586-024-07522-w). *Nature*. Language-selective systems and nonlinguistic cognition; the paper also advances a broader functional thesis.
 
