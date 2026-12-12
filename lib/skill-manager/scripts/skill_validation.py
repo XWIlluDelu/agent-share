@@ -1,4 +1,4 @@
-"""Validate shared library metadata for audit and packaging."""
+"""Validate skill metadata for the shared library audit."""
 
 from __future__ import annotations
 

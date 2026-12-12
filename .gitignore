@@ -14,7 +14,6 @@ build/
 venv/
 
 # Runtime session artifacts
-.chaos/
 .pi-subagents/
 
 # OS

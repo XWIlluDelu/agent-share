@@ -1,6 +1,6 @@
 ---
 name: skill-manager
-description: "Maintain the local .agent-share skill library: source sync, skill lifecycle, manifest provenance/packs, canonical lib copies, always-on links, agent fragments, and consistency audits. Use for any .agent-share or registry mutation. Skill-creator supplies the authoring/evaluation method; skill-manager owns writes, provenance, materialization, and final audit."
+description: "Use when auditing or changing the local .agent-share library, including skills, upstream sources, manifest entries, packs, global links, and shared instruction fragments."
 ---
 
 # Skill Manager
@@ -50,9 +50,6 @@ a skill should exist.
   support directories. Keep agent fragments in top-level `agents-fragments/`.
 - Add or delete only skills the user requested; never import unregistered
   sibling skills from a source repo.
-- When authoring, redesigning, or evaluating a skill, load `skill-creator` for
-  method; `skill-manager` remains the sole writer, provenance owner, and
-  auditor inside `.agent-share`.
 - Update `manifest.yaml` before or with any change to provenance, pack
   membership, naming, or normalization intent.
 - Use relative symlinks in `skills/` and runtime roots. Resolve bundled
@@ -123,12 +120,10 @@ skills that `manifest.yaml` does not mark as `always-on`.
 
 ### Add custom skill
 
-1. Load `skill-creator` for capability design, triggering, resources, and
-   evaluation.
-2. Create `lib/<name>/SKILL.md` and required resources.
-3. Add the manifest entry with `source_repo: custom`,
+1. Create `lib/<name>/SKILL.md` and required resources.
+2. Add the manifest entry with `source_repo: custom`,
    `source_path: "lib/<name>"`, `pack`, and `notes` when needed.
-4. If `pack: always-on`, create `skills/<name> -> ../lib/<name>`.
+3. If `pack: always-on`, create `skills/<name> -> ../lib/<name>`.
 
 ### Delete skill
 
@@ -140,11 +135,9 @@ skills that `manifest.yaml` does not mark as `always-on`.
 
 ### Modify skill
 
-1. Load `skill-creator` when the change involves capability design, prompt
-   quality, triggering, or evaluation.
-2. Update `manifest.yaml.notes` first if the change introduces or alters local
+1. Update `manifest.yaml.notes` first if the change introduces or alters local
    normalization intent.
-3. Edit skill content in `lib/<name>/`.
+2. Edit skill content in `lib/<name>/`.
 
 ### Rename skill
 
@@ -188,6 +181,5 @@ roots, or `--sources` for a library-wide comparison of `lib/` bytes, executable
 bits, and symlink targets against pinned Git trees (review reported diffs
 against `notes`).
 
-Run maintenance unit tests (`lib/skill-manager/scripts/test_*.py` and
-`lib/skill-creator/scripts/test_*.py`) when audit, validation, or packaging
-behavior changes. Keep one-off checks temporary.
+Run `lib/skill-manager/scripts/test_*.py` when audit or validation behavior
+changes. Keep one-off checks temporary.

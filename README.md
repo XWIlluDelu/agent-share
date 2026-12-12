@@ -15,10 +15,9 @@ is required.
 | `agents-fragments/AGENT-*.md` | Reusable project instructions, separate from skills |
 | `AGENTS.md` | Working agreement for this repository |
 
-Packs are selection labels, not directories. Most skills are enabled per
-project; global discovery stays small. Use
-[`skill-manager`](lib/skill-manager/SKILL.md) to maintain this library,
-[`skill-creator`](lib/skill-creator/SKILL.md) to author/evaluate skills, and
+Use packs to select skills for a project. Only `always-on` skills are
+globally available. Use
+[`skill-manager`](lib/skill-manager/SKILL.md) to maintain this library and
 [`project-setup`](lib/project-setup/SKILL.md) to connect a target project.
 
 ## Links and activation
@@ -50,8 +49,6 @@ read-only boundary. An agent editing through a link edits this library. Resolve
 bundled resources from the actual skill directory, not the caller's project.
 Relative project links also depend on the surrounding checkout layout. For a
 portable or frozen project, vendor a reviewed copy with provenance instead.
-The creator wrapper's sibling links require the two underlying creator skills;
-it is not a standalone distributable directory.
 
 ## Provenance and local changes
 
@@ -80,9 +77,9 @@ python3 -m venv --without-pip .venv
 python3 -m pip --python .venv install 'PyYAML>=6,<7'
 ```
 
-The default audit checks the registry, installed skills, and discovery links.
-Audit and packaging share frontmatter validation for the Agent Skills format
-and the boolean `disable-model-invocation` field supported by Pi and Claude Code.
+The default audit checks the registry, installed skills, discovery links,
+and skill frontmatter, including the boolean `disable-model-invocation`
+field supported by Pi and Claude Code.
 
 ```bash
 .venv/bin/python -B lib/skill-manager/scripts/audit.py
