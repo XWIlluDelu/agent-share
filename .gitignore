@@ -1,32 +1,47 @@
-# Upstream source repos (cloned by manifest, not owned content)
-sources/
+# Track owned tools and source manifests. Keep upstream clones and local runtime files out of Git.
+# Define common rules here. Scope exceptions to the directories that need them.
 
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-*.egg-info/
-dist/
-build/
-.venv/
-venv/
+# Local environment files (keep shareable templates)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
 
-# Runtime session artifacts
-.pi-subagents/
-
-# OS
+# Operating system metadata
 .DS_Store
 Thumbs.db
+Desktop.ini
 
-# Editor
-.idea/
-.vscode/
+# Editor temporary files
 *.swp
 *.swo
+*~
 
-# Runtime browser artifacts
+# Python environments and build artifacts
+.venv/
+venv/
+.Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Testing, linting and notebook caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Manifest-managed upstream repositories
+/sources/
+
+# Local editor and agent state
+.idea/
+.vscode/
+.pi-subagents/
+
+# Browser captures
 .playwright-mcp/
-/lib/.playwright-mcp/
 /lib/*.png
