@@ -74,7 +74,7 @@ A generated `AGENTS.md` begins with this exact ownership marker:
 Concatenate linked `.agents/fragments/AGENT-*.md` files in this order:
 
 1. Core persona / collaboration rules (`core`, `standard`, `orthodox`, `general`, `base`)
-2. Project / process rules (`project`, `workflow`, `ops`, `security`)
+2. Project layout and process rules (`layout`, `project`, `workflow`, `ops`, `security`)
 3. Domain profiles (`research`, `science`, `product`, etc.)
 4. Tool and runtime notes
 5. Remaining fragments alphabetically by filename

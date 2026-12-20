@@ -162,8 +162,11 @@ skills that `manifest.yaml` does not mark as `always-on`.
 1. Edit only the relevant `agents-fragments/AGENT-*.md` file; keep filenames
    descriptive and stable unless a rename was requested.
 2. Do not add fragment entries to `manifest.yaml`.
-3. If a rename affects target projects, update them through `project-setup`
-   rather than hand-editing generated `AGENTS.md`.
+3. For content changes as well as renames, identify consumer repositories
+   by their `.agents/fragments/` links. Check the embedded fragment text in
+   each generated `AGENTS.md` against the new source. Use `project-setup`
+   to regenerate affected projects in scope. Report stale consumers outside
+   scope. A valid symlink alone cannot update a generated file.
 
 ## Audit checklist
 
