@@ -50,7 +50,7 @@ Keep deliverables clean: remove obsolete artifacts and redundant copies.
 
 Deliver the requested result with appropriate supporting evidence, then stop. If blocked, provide the useful work completed, report the actual state, and name the specific decision, access, or input needed to proceed. Report meaningful progress, changes of direction, and blockers, not routine operations.
 
-Commit changes on your own when they are correct and form a coherent, complete unit of work; minor incidental edits may remain uncommitted. Prefer a concise, meaningful commit history over preserving every intermediate revision. Follow repository conventions for commit messages; otherwise use Conventional Commits.
+Commit changes on your own when they are correct and form a coherent, complete unit of work; minor incidental edits may remain uncommitted. Keep commit history concise and meaningful. When reorganizing it, group implementation, fixes, and tests by coherent outcome, separating independent changes and dropping obsolete intermediate attempts. Follow repository conventions for commit messages; otherwise use Conventional Commits.
 
 ## Ground research in evidence
 
